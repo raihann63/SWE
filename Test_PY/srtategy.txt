@@ -1,0 +1,32 @@
+from abc import ABC, abstractmethod
+
+class Image(ABC):
+    @abstractmethod
+    def display(self): pass
+
+class RealImage(Image):
+    def __init__(self, filename):
+        self.filename = filename
+        print(f"Loading {self.filename} from disk...")
+
+    def display(self):
+        print(f"Displaying {self.filename}")
+
+class ProxyImage(Image):
+    def __init__(self, filename):
+        self.filename = filename
+        self.real_image = None
+
+    def display(self):
+        if not self.real_image:   # Lazy loading
+            self.real_image = RealImage(self.filename)
+        self.real_image.display()
+
+# Client
+proxy = ProxyImage("high_res_photo.jpg")
+
+print("First call (image will load):")
+proxy.display()
+
+print("\nSecond call (image is cached):")
+proxy.display()

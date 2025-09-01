@@ -1,0 +1,28 @@
+from abc import ABC, abstractmethod
+
+# Abstract class
+class Food(ABC):
+    @abstractmethod
+    def serve(self):
+        pass
+
+# Concrete classes
+class Burger(Food):
+    def serve(self): return "Here is your Burger 🍔"
+
+class Pizza(Food):
+    def serve(self): return "Here is your Pizza 🍕"
+
+class Sandwich(Food):
+    def serve(self): return "Here is your Sandwich 🥪"
+
+# Factory
+class FoodFactory:
+    @staticmethod
+    def get_food(food_type):
+        return {"BURGER": Burger, "PIZZA": Pizza, "SANDWICH": Sandwich}.get(food_type, lambda: None)()
+
+# Client
+if __name__ == "__main__":
+    for food in ["BURGER", "PIZZA", "SANDWICH"]:
+        print(FoodFactory.get_food(food).serve())

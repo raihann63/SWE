@@ -1,0 +1,14 @@
+class OldPrinter:
+    def old_print(self, text):
+        print(f"Old Printer: {text}")
+
+class PrinterAdapter:
+    def __init__(self, old_printer):
+        self.old_printer = old_printer
+
+    def print(self, text):
+        self.old_printer.old_print(text)
+
+# Client code
+printer = PrinterAdapter(OldPrinter())
+printer.print("Using adapter pattern")

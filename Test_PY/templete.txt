@@ -1,0 +1,28 @@
+from abc import ABC, abstractmethod
+
+class TongMama(ABC):
+    def prepare_recipe(self):
+        print("Boiling water")
+        self.brew()
+        print("Pouring into cup")
+        self.add_masala()
+
+    @abstractmethod
+    def brew(self): pass
+
+    @abstractmethod
+    def add_masala(self): pass
+
+class Tea(TongMama):
+    def brew(self): print("Steeping the tea")
+    def add_masala(self): print("Adding lemon")
+
+class Coffee(TongMama):
+    def brew(self): print("Dripping coffee through filter")
+    def add_masala(self): print("Adding sugar and milk")
+
+print("Making tea...")
+Tea().prepare_recipe()
+
+print("\nMaking coffee...")
+Coffee().prepare_recipe()

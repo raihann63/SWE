@@ -1,0 +1,30 @@
+
+class Resturantkitchen:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            print("Initializing the restaurant kitchen...")
+            cls._instance = super(Resturantkitchen, cls).__new__(cls)
+            cls._instance.orders = []
+        return cls._instance
+
+    def place_order(self, order):
+        self.orders.append(order)
+        print(f"Order received: {order}")
+
+    def show_order(self):
+        print("Current orders:", self.orders)
+
+# Test Singleton
+waiter1 = Resturantkitchen()
+waiter2 = Resturantkitchen()
+
+waiter1.place_order("Pasta")
+waiter2.place_order("Pizza")
+waiter2.place_order("Burger")
+
+waiter1.show_order()
+
+# Verify both instances are same
+print(waiter1 == waiter2)
